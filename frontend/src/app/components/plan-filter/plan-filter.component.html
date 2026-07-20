@@ -1,0 +1,40 @@
+<form class="filter-form" (ngSubmit)="applyFilters()">
+  <div class="filter-field">
+    <label for="canton">Canton</label>
+    <select id="canton" name="canton" [(ngModel)]="filter.canton">
+      <option value="">Tous les cantons</option>
+      <option *ngFor="let c of cantons" [value]="c">{{ c }}</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="type">Type d'assurance</label>
+    <select id="type" name="type" [(ngModel)]="filter.type">
+      <option value="">Tous les types</option>
+      <option *ngFor="let t of planTypes" [value]="t">
+        {{ t === 'BASIC' ? 'Base (LAMal)' : 'Complémentaire (LCA)' }}
+      </option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="minDeductible">Franchise min. (CHF)</label>
+    <select id="minDeductible" name="minDeductible" [(ngModel)]="filter.minDeductible">
+      <option [ngValue]="null">Sans minimum</option>
+      <option *ngFor="let d of deductibleOptions" [ngValue]="d">{{ d }}</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="maxDeductible">Franchise max. (CHF)</label>
+    <select id="maxDeductible" name="maxDeductible" [(ngModel)]="filter.maxDeductible">
+      <option [ngValue]="null">Sans maximum</option>
+      <option *ngFor="let d of deductibleOptions" [ngValue]="d">{{ d }}</option>
+    </select>
+  </div>
+
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Filtrer</button>
+    <button type="button" class="btn btn-secondary" (click)="resetFilters()">Réinitialiser</button>
+  </div>
+</form>

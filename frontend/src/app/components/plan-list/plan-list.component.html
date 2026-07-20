@@ -1,0 +1,38 @@
+<div *ngIf="plans.length === 0" class="empty-state">
+  Aucune offre ne correspond à ces critères. Essayez d'élargir votre recherche.
+</div>
+
+<div class="plan-grid" *ngIf="plans.length > 0">
+  <div class="plan-card" *ngFor="let plan of plans">
+    <div class="plan-card-header">
+      <span class="plan-type-badge" [class.supplementary]="plan.type === 'SUPPLEMENTARY'">
+        {{ typeLabel(plan.type) }}
+      </span>
+      <label class="compare-checkbox">
+        <input
+          type="checkbox"
+          [checked]="isSelected(plan.id)"
+          [disabled]="isSelectionLimitReached(plan.id)"
+          (change)="toggleSelection(plan.id, $any($event.target).checked)"
+        />
+        Comparer
+      </label>
+    </div>
+
+    <h3 class="plan-name">{{ plan.name }}</h3>
+    <p class="plan-insurer">{{ plan.insurerName }} &middot; Canton {{ plan.canton }}</p>
+
+    <div class="plan-figures">
+      <div>
+        <span class="figure-value">{{ plan.monthlyPremium }} CHF</span>
+        <span class="figure-label">par mois</span>
+      </div>
+      <div>
+        <span class="figure-value">{{ plan.deductible }} CHF</span>
+        <span class="figure-label">franchise</span>
+      </div>
+    </div>
+
+    <p class="plan-description">{{ plan.coverageDescription }}</p>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="page">
+  <header class="page-header">
+    <h1>Comparateur d'Assurances Maladie Suisse</h1>
+    <p class="subtitle">
+      Démo portfolio &mdash; comparez des offres d'assurance maladie fictives par canton, type et franchise.
+    </p>
+    <p class="disclaimer">
+      Projet de démonstration utilisant des données fictives. Ne reflète aucun assureur ni tarif réel
+      &mdash; à ne pas utiliser pour un choix d'assurance réel.
+    </p>
+  </header>
+
+  <main class="page-main">
+    <app-plan-filter [filter]="filter" (filterChange)="onFilterChange($event)"></app-plan-filter>
+
+    <div class="toolbar" *ngIf="selectedIds.size > 0">
+      <span>{{ selectedIds.size }} offre(s) sélectionnée(s) pour comparaison</span>
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="selectedIds.size < 2"
+        (click)="compareSelected()"
+      >
+        Comparer la sélection
+      </button>
+    </div>
+
+    <p *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</p>
+
+    <app-plan-comparison
+      *ngIf="showComparison"
+      [plans]="comparisonPlans"
+      (remove)="removeFromComparison($event)"
+      (close)="closeComparison()"
+    ></app-plan-comparison>
+
+    <p *ngIf="loading" class="loading-state">Chargement des offres...</p>
+
+    <app-plan-list
+      *ngIf="!loading"
+      [plans]="plans"
+      [selectedIds]="selectedIds"
+      (selectionChange)="onSelectionChange($event)"
+    ></app-plan-list>
+  </main>
+
+  <footer class="page-footer">
+    <p>
+      Projet portfolio par Hakim Chaabani (HDev) &mdash;
+      <a href="https://hakimdev.ch" target="_blank" rel="noopener">hakimdev.ch</a>
+    </p>
+  </footer>
+</div>

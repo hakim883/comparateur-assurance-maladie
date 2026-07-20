@@ -1,0 +1,36 @@
+# ---- Java / Maven / Spring Boot (backend) ----
+backend/target/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# ---- Node / Angular (frontend) ----
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log
+frontend/yarn-error.log
+frontend/coverage/
+frontend/.sass-cache/
+frontend/connect.lock
+frontend/libpeerconnection.log
+frontend/testem.log
+frontend/typings/
+
+# ---- IDEs / editors ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.project
+.classpath
+.settings/
+*.sublime-workspace
+.c9/
+*.launch
+.history/*
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db

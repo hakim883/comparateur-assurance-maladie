@@ -1,0 +1,50 @@
+<div class="comparison-panel" *ngIf="plans.length > 0">
+  <div class="comparison-header">
+    <h2>Comparaison ({{ plans.length }} offre{{ plans.length > 1 ? 's' : '' }})</h2>
+    <button type="button" class="btn-close" (click)="close.emit()">Fermer</button>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Critère</th>
+          <th *ngFor="let plan of plans">
+            {{ plan.name }}
+            <button type="button" class="remove-btn" (click)="remove.emit(plan.id)" title="Retirer de la comparaison">
+              &times;
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Assureur</td>
+          <td *ngFor="let plan of plans">{{ plan.insurerName }}</td>
+        </tr>
+        <tr>
+          <td>Type</td>
+          <td *ngFor="let plan of plans">{{ typeLabel(plan.type) }}</td>
+        </tr>
+        <tr>
+          <td>Canton</td>
+          <td *ngFor="let plan of plans">{{ plan.canton }}</td>
+        </tr>
+        <tr>
+          <td>Prime mensuelle</td>
+          <td *ngFor="let plan of plans" [class.best-value]="plan.id === cheapestPremiumId()">
+            {{ plan.monthlyPremium }} CHF
+          </td>
+        </tr>
+        <tr>
+          <td>Franchise</td>
+          <td *ngFor="let plan of plans">{{ plan.deductible }} CHF</td>
+        </tr>
+        <tr>
+          <td>Couverture</td>
+          <td *ngFor="let plan of plans">{{ plan.coverageDescription }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
